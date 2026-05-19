@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freshhouse | Think Fresh!</title>
+    <style>
+        :root {
+            --primary-green: #2E7D32;
+            --accent-green: #4CAF50;
+            --light-bg: #F4F7F4;
+            --white: #ffffff;
+            --text-dark: #2C3E2E;
+            --text-muted: #607263;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-green);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-green);
+        }
+
+        .cta-btn {
+            background-color: var(--primary-green);
+            color: var(--white);
+            padding: 10px 24px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .cta-btn:hover {
+            background-color: var(--accent-green);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 20px 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-tag {
+            color: var(--accent-green);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--primary-green);
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        .hero-image-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Pure Inline SVG illustration to prevent broken image references */
+        .hero-illustration {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+        }
+
+        /* Menu Highlights Section */
+        .menu-highlights {
+            background-color: var(--white);
+            padding: 80px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            color: var(--primary-green);
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 50px;
+        }
+
+        .grid-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-card {
+            background-color: var(--light-bg);
+            border-radius: 20px;
+            padding: 30px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .menu-card h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: var(--primary-green);
+        }
+
+        .menu-card p {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .price {
+            color: var(--text-dark);
+        }
+
+        .calories {
+            color: var(--accent-green);
+            font-size: 14px;
+            background-color: rgba(76, 175, 80, 0.1);
+            padding: 4px 12px;
+            border-radius: 15px;
+        }
+
+        /* Footer Section */
+        footer {
+            background-color: var(--primary-green);
+            color: var(--white);
+            padding: 60px 20px 30px 20px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-info {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-info h2 {
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .footer-info p {
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .footer-hours {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-hours h4 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .copyright {
+            text-align: center;
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 120px;
+            }
+            .hero p {
+                margin: 0 auto 30px auto;
+            }
+            .hero h1 {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">Freshhouse</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Our Bowls</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="tel:0556209009" class="cta-btn">Order Now</a>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="hero-tag">Healthy Food Restaurant</span>
+            <h1>Clean Eating,<br>Vibrant Living.</h1>
+            <p>Crafting high-quality, nutrient-dense bowls and fresh meals designed to fuel your day. Taste the freshness in every single bite.</p>
+            <a href="#menu" class="cta-btn">Explore Menu</a>
+        </div>
+        <div class="hero-image-container">
+            <svg class="hero-illustration" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="250" cy="250" r="220" fill="#E8F5E9"/>
+                <circle cx="250" cy="250" r="190" fill="#C8E6C9"/>
+                <circle cx="250" cy="250" r="170" fill="#2E7D32"/>
+                <path d="M170 210C190 170 230 160 250 160C270 160 310 170 330 210C350 250 330 310 250 310C170 310 150 250 170 210Z" fill="#4CAF50"/>
+                <circle cx="210" cy="220" r="25" fill="#81C784"/>
+                <circle cx="290" cy="210" r="30" fill="#A5D6A7"/>
+                <circle cx="240" cy="270" r="20" fill="#FFF59D"/>
+                <circle cx="275" cy="265" r="15" fill="#FFCC80"/>
+                <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="800" font-size="24">THINK FRESH!</text>
+            </svg>
+        </div>
+    </section>
+
+    <section class="menu-highlights" id="menu">
+        <h2 class="section-title">Popular Highlights</h2>
+        <p class="section-subtitle">Nutritious, fresh options custom-crafted for your lifestyle</p>
+        
+        <div class="grid-container">
+            <div class="menu-card">
+                <h3>Mexican Bowl</h3>
+                <p>A vibrant mix of seasoned grilled chicken, crisp greens, charred corn, black beans, and our signature fresh zesty dressing.</p>
+                <div class="card-meta">
+                    <span class="price">45 SAR</span>
+                    <span class="calories">520 CAL</span>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <h3>Fresh House Granola</h3>
+                <p>Crunchy, baked in-house premium granola clusters served over smooth Greek yogurt, topped with local honey and organic berries.</p>
+                <div class="card-meta">
+                    <span class="price">40 SAR</span>
+                    <span class="calories">380 CAL</span>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <h3>Signature Harvest Bowl</h3>
+                <p>Tender grilled salmon or beef on a warm bed of quinoa, roasted harvest mushrooms, fresh broccoli, and pomegranate seeds.</p>
+                <div class="card-meta">
+                    <span class="price">60 SAR</span>
+                    <span class="calories">590 CAL</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-info">
+                <h2>Freshhouse فريش هاوس</h2>
+                <p><strong>Location:</strong> Fursan Ave, Gharb Al Dhahran, Dhahran 34465</p>
+                <p><strong>Located in:</strong> Dhahran Commissary (Lulu Supermarket)</p>
+                <p><strong>Phone:</strong> 055 620 9009</p>
+            </div>
+            <div class="footer-hours">
+                <h4>Hours of Operation</h4>
+                <p>Saturday – Wednesday: 11:00 AM – 9:00 PM</p>
+                <p>Thursday – Friday: 11:00 AM – 10:00 PM</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Freshhouse Saudi Arabia. All Rights Reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
